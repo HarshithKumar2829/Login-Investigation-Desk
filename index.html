@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Investigation Desk — SOC Sign-In Triage &amp; Case Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="src/utils/formatters.js"></script>
+  <script defer src="src/data/syntheticData.js"></script>
+  <script defer src="src/engine/detectionEngine.js"></script>
+  <script defer src="src/utils/exporter.js"></script>
+  <script defer src="src/state/store.js"></script>
+  <script defer src="src/components/chart.js"></script>
+  <script defer src="src/components/views.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <div class="synthetic-banner" role="note">
+    <span class="pill pill-sim">SYNTHETIC LAB</span>
+    <span>
+      <strong>Fictional Simulation Environment:</strong> All users, locations, devices, and RFC 5737 IPs (<span class="mono">192.0.2.x</span>, <span class="mono">198.51.100.x</span>, <span class="mono">203.0.113.x</span>) are synthetic. No real accounts or live systems are connected.
+    </span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">LD</div>
+        <div>
+          <h1 class="brand-title">Login Investigation Desk</h1>
+          <p class="brand-subtitle">SOC Sign-In Anomaly Triage &amp; Evidence-Based Case Workbench</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" data-action="simulate-activity" id="simulate-activity-btn">
+          + Simulate activity
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="reset-all">
+          Reset Sample Data
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="theme-toggle-btn" data-action="toggle-theme">
+          ☀ Light Mode
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary workspace navigation"></nav>
+  </header>
+
+  <div class="container">
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+    <div id="loading-overlay" class="loading-bar" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="loading-text">Updating synthetic telemetry...</span>
+    </div>
+
+    <main id="app-main" class="app-main" tabindex="-1">
+      <div class="empty-state">
+        <p class="empty-title">Loading Login Investigation Desk…</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="app-overlays"></div>
+  <div id="toast-container" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
